@@ -1,0 +1,94 @@
+---
+import { site } from '../data/site';
+const q = encodeURIComponent(site.address);
+const embedSrc = `https://maps.google.com/maps?q=${q}&z=16&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<section class="section" id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Visit Us</span>
+        <h2>Find our office in <span class="accent">Sta. Rosa, Laguna</span></h2>
+      </div>
+      <p class="lead">
+        Drop by to learn more about the 5 x 5 Plan, pick up products, or enroll in person.
+        Our team is happy to walk you through everything.
+      </p>
+    </div>
+
+    <div class="location reveal">
+      <div class="location-map">
+        <iframe
+          src={embedSrc}
+          title={`Map of ${site.name} office`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="location-card">
+        <h3>{site.name}</h3>
+        <ul>
+          <li><span>📍</span><div><strong>Address</strong>{site.address}</div></li>
+          <li><span>🕘</span><div><strong>Office Hours</strong>Mon – Sat, 9:00 AM – 6:00 PM</div></li>
+          <li><span>☎</span><div><strong>Phone</strong><a href={`tel:${tel}`}>{site.phone}</a></div></li>
+          <li><span>✉</span><div><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+        </ul>
+        <a href={directions} target="_blank" rel="noopener" class="btn btn-lime">
+          Get Directions <span class="arrow">»</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .location-map {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    min-height: 420px;
+    background: var(--cream);
+  }
+  .location-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+    display: block;
+  }
+  .location-card {
+    background: var(--green-800);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .location-card h3 { font-size: 22px; }
+  .location-card ul { list-style: none; display: grid; gap: 18px; }
+  .location-card li { display: flex; gap: 14px; font-size: 15px; color: rgba(255,255,255,.8); }
+  .location-card li > span {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(182,243,107,.14);
+  }
+  .location-card strong { display: block; color: var(--lime); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .location-card a:not(.btn) { color: var(--white); text-decoration: none; }
+  .location-card a:not(.btn):hover { color: var(--lime); }
+  .location-card .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 900px) {
+    .location { grid-template-columns: 1fr; }
+    .location-map, .location-map iframe { min-height: 320px; }
+  }
+</style>

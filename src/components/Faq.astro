@@ -1,0 +1,48 @@
+---
+import { img, faqs } from '../data/site';
+
+const testimonials = [
+  { name: 'Maria Santos', role: 'Member, Quezon City', photo: '1494790108377-be9c29b29330', text: 'The products practically sell themselves — every household needs dishwashing liquid and detergent. I recovered my entry fee in just a few weeks.' },
+  { name: 'Juan Dela Cruz', role: 'Member, Cebu', photo: '1472099645785-5658abf4ff4e', text: 'The 5 x 5 Plan is simple to explain. I completed my first cycle and got my free enrollment in the next company.' },
+  { name: 'Ana Reyes', role: 'Member, Davao', photo: '1438761681033-6461ffad8d80', text: 'As a mom, I love that I can earn from home. The P700 per referral adds up quickly when you share with friends and family.' },
+];
+---
+
+<section class="section bg-cream">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>What our members say</h2>
+    </div>
+    <div class="testimonials">
+      {testimonials.map((t) => (
+        <div class="testi reveal">
+          <div class="stars">★★★★★</div>
+          <p>“{t.text}”</p>
+          <div class="founder">
+            <img src={img(t.photo, 120)} alt={t.name} loading="lazy" />
+            <div><strong>{t.name}</strong><span>{t.role}</span></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 style="margin-bottom:24px">Frequently asked questions</h2>
+      <img class="faq-img" src={img('1563453392212-326f5e854473', 900)} alt="Cleaning spray bottle" loading="lazy" />
+    </div>
+    <div class="faq reveal">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

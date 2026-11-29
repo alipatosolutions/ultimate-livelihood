@@ -1,0 +1,40 @@
+---
+import { site, nav } from '../data/site';
+---
+
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <span>✔ {site.tagline}</span>
+      <span>✉ {site.email}</span>
+    </div>
+    <div class="right">
+      Follow Us —
+      <span class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="X">X</a>
+        <a href="#" aria-label="Instagram">in</a>
+        <a href="#" aria-label="YouTube">▶</a>
+      </span>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <a href="#home" class="logo">
+      <picture>
+        <source srcset="/images/brand/logo.webp" type="image/webp" />
+        <img src="/images/brand/logo.png" alt="Ultimate Livelihood logo" class="logo-img" width="52" height="52" />
+      </picture>
+      Ultimate Livelihood
+    </a>
+    <nav class="nav-links">
+      {nav.map((n, i) => <a href={n.href} class={i === 0 ? 'active' : ''}>{n.label}</a>)}
+    </nav>
+    <div class="nav-cta">
+      <a href="#package" class="btn btn-lime btn-sm">Join Now <span class="arrow">»</span></a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>

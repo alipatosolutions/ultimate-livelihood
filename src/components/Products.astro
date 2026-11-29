@@ -1,0 +1,36 @@
+---
+import { products } from '../data/site';
+---
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Our Products</span>
+        <h2>Household cleaning solutions every home needs</h2>
+      </div>
+      <p class="lead">
+        High-quality, affordable and always in demand — our products sell themselves because
+        every family uses them every day.
+      </p>
+    </div>
+
+    <div class="products">
+      {products.map((p) => (
+        <article class="product reveal">
+          <img src={p.image} alt={p.name} loading="lazy" />
+          <div class="body">
+            <div class="cat">{p.cat}</div>
+            <h3>{p.name}</h3>
+            <p>{p.desc}</p>
+          </div>
+        </article>
+      ))}
+      <article class="product more reveal">
+        <h3>…and more to come</h3>
+        <p>We continuously add new household essentials to help you grow your sales.</p>
+        <a href="#package" class="btn btn-lime btn-sm">Get Started <span class="arrow">»</span></a>
+      </article>
+    </div>
+  </div>
+</section>

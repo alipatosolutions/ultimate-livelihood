@@ -1,0 +1,33 @@
+---
+import { img, site } from '../data/site';
+---
+
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src={img('1600880292203-757bb62b4baf', 1920)} alt="Happy business partners celebrating success" />
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="rating-pill"><b>4.9</b> <span class="stars">★★★★★</span> 5K+ Happy Members</div>
+      <h1>Build Your — <span class="accent">Ultimate</span> Livelihood Today</h1>
+      <p>
+        Sell quality household cleaning solutions, refer 5 good individuals, and earn commissions
+        from 14 partner companies through our proven 5 x 5 Matrix Plan.
+      </p>
+      <div class="hero-actions">
+        <a href="#package" class="btn btn-lime">Join Now <span class="arrow">»</span></a>
+        <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="call">
+          <span class="call-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>
+          </span>
+          <span><small>CALL US</small><strong>{site.phone}</strong></span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>P700</strong><span>Per good referral</span></div>
+        <div><strong>5 x 5</strong><span>Matrix plan</span></div>
+        <div><strong>14</strong><span>Partner companies</span></div>
+      </div>
+    </div>
+  </div>
+</section>

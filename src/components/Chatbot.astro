@@ -1,0 +1,213 @@
+---
+import { site } from '../data/site';
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<div class="chatbot" id="chatbot">
+  <button class="chat-fab" id="chat-fab" aria-label="Open chat">
+    <svg class="ico-open" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H8l-4 4V5a2 2 0 012-2zm3 6v2h2V9H7zm4 0v2h2V9h-2zm4 0v2h2V9h-2z"/></svg>
+    <svg class="ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <span class="chat-dot"></span>
+  </button>
+
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Ultimate Livelihood chat assistant">
+    <div class="chat-head">
+      <div class="chat-avatar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 21 12 17.3 6.5 21 8 13.4 3 9l6.4-.6z"/></svg>
+      </div>
+      <div>
+        <strong>Ultimate Livelihood Assistant</strong>
+        <span><i></i> Online — replies instantly</span>
+      </div>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-chips" id="chat-chips"></div>
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" placeholder="Type your question…" aria-label="Message" />
+      <button type="submit" aria-label="Send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script define:vars={{ phone: site.phone, tel, email: site.email, address: site.address }}>
+  const KB = [
+    {
+      keys: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'kumusta', 'musta'],
+      a: 'Hello! 👋 Welcome to <b>Ultimate Livelihood</b>. How can I help you today?',
+    },
+    {
+      keys: ['plan', '5x5', '5 x 5', 'matrix', 'how it works', 'how does it work', 'paano'],
+      a: 'Our <b>5 x 5 Plan with Matrix</b> is simple:<br>1️⃣ Enroll for P5,000<br>2️⃣ Sell our products<br>3️⃣ Refer 5 good individuals (P700 each)<br>4️⃣ Complete the Cycle → get <b>$125 + P5,000</b> + FREE enrollment in a new company.<br>Then the process repeats!',
+    },
+    {
+      keys: ['referral', 'refer', 'p700', '700', 'invite'],
+      a: 'You earn a <b>P700 reward fee</b> for every good referral. Refer 5 good individuals and you earn <b>P3,500</b> in referral fees plus the Complete Cycle bonus.',
+    },
+    {
+      keys: ['cycle', 'complete', 'bonus', '125', 'reward', 'commission', 'earn', 'income', 'kita'],
+      a: 'Every <b>Complete Cycle</b> (5 good referrals) is rewarded with:<br>✅ FREE enrollment in a new company<br>✅ <b>$125</b><br>✅ <b>P5,000</b><br>Commissions are paid by our 14 partner companies.',
+    },
+    {
+      keys: ['entry', 'fee', 'join', 'enroll', 'register', 'sign up', 'membership', 'package', 'start', 'magkano', 'how much'],
+      a: 'The <b>Entry Fee is P5,000</b>, and in exchange you receive <b>Dishwashing Liquid worth P9,000</b> (60 liters at S.R.P.). Want to join? Tap <b>Contact us</b> below and we will assist you.',
+    },
+    {
+      keys: ['price', 'srp', 's.r.p', 'distributor', 'liter', 'profit', 'presyo'],
+      a: '💰 <b>S.R.P.:</b> P150 / liter<br>🏷️ <b>Distributor Price:</b> P100 / liter<br>That is <b>P50 profit</b> for every liter you sell!',
+    },
+    {
+      keys: ['product', 'detergent', 'dishwashing', 'fabric', 'bleach', 'soap', 'toilet', 'scent', 'conditioner', 'powder', 'clean'],
+      a: 'Our household cleaning solutions include:<br>🧴 Dishwashing Liquid<br>🧺 Liquid Detergent<br>🫧 Detergent Powder<br>👕 Fabric Conditioner<br>🧼 Bleaching Soap<br>🌸 Fabric Scent<br>🚽 Toilet Bowl Cleaner<br>…and more to come!',
+    },
+    {
+      keys: ['company', 'companies', '14', 'partner', 'livegood', 'clicknamics', 'lean', 'dragon', 'elite', 'g-force', 'nexgenix', 'first class', 'ascendra', 'victory', 'ai_connect', 'dropshipping', 'kayako', 'oxy-golden'],
+      a: 'Under <b>Ultimate Livelihood</b>, our <b>14 Partner Companies</b> are:<br>LiveGood · ClickNamics · Lean &amp; Green · Dragon\'s Project · Elite Empire · G-Force Comm. · NexGenix Elite · First Class Int\'l. · Ascendra Int\'l. · Victory Global · AI_Connect · UC Dropshipping · KayaKo · Oxy-Golden.',
+    },
+    {
+      keys: ['contact', 'call', 'phone', 'number', 'email', 'reach', 'talk', 'agent', 'human', 'person'],
+      a: `📞 <a href="tel:${tel}">${phone}</a><br>✉️ <a href="mailto:${email}">${email}</a><br>🕘 Mon – Sat, 9:00 AM – 6:00 PM`,
+    },
+    {
+      keys: ['address', 'location', 'where', 'office', 'saan', 'map', 'laguna', 'sta rosa', 'santa rosa'],
+      a: `📍 <b>Our office:</b><br>${address}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`,
+    },
+    {
+      keys: ['thank', 'thanks', 'salamat', 'ty'],
+      a: 'You are welcome! 💚 Anything else I can help you with?',
+    },
+  ];
+
+  const CHIPS = ['How does the plan work?', '14 Partners', 'Entry fee', 'Products', 'Prices', 'Rewards', 'Contact us'];
+  const FALLBACK = `Sorry, I didn't quite get that. 🤔 You can pick a topic below, or talk to our team directly at <a href="tel:${tel}">${phone}</a>.`;
+
+  const root = document.getElementById('chatbot');
+  const fab = document.getElementById('chat-fab');
+  const body = document.getElementById('chat-body');
+  const chips = document.getElementById('chat-chips');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  let started = false;
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const scroll = () => (body.scrollTop = body.scrollHeight);
+
+  function add(html, who) {
+    const el = document.createElement('div');
+    el.className = `msg ${who}`;
+    el.innerHTML = html;
+    body.appendChild(el);
+    scroll();
+  }
+
+  function botReply(html) {
+    const t = document.createElement('div');
+    t.className = 'msg bot typing';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    body.appendChild(t);
+    scroll();
+    setTimeout(() => { t.remove(); add(html, 'bot'); }, 650);
+  }
+
+  function answer(q) {
+    const text = ` ${q.toLowerCase().replace(/[^a-z0-9.$ ]+/g, ' ')} `;
+    let best = null, score = 0;
+    for (const item of KB) {
+      const s = item.keys.reduce((n, k) => n + (text.includes(` ${k} `) || (k.length > 3 && text.includes(k)) ? k.length : 0), 0);
+      if (s > score) { score = s; best = item; }
+    }
+    return best ? best.a : FALLBACK;
+  }
+
+  function send(q) {
+    if (!q.trim()) return;
+    add(esc(q), 'user');
+    botReply(answer(q));
+  }
+
+  CHIPS.forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.addEventListener('click', () => send(c));
+    chips.appendChild(b);
+  });
+
+  fab.addEventListener('click', () => {
+    root.classList.toggle('open');
+    root.querySelector('.chat-dot')?.remove();
+    if (!started) {
+      started = true;
+      botReply('Hi there! 👋 I\'m the <b>Ultimate Livelihood</b> assistant. Ask me about our 5 x 5 Plan, products, prices, rewards or how to join.');
+    }
+    if (root.classList.contains('open')) setTimeout(() => input.focus(), 250);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    send(input.value);
+    input.value = '';
+  });
+</script>
+
+<style>
+  .chatbot { position: fixed; right: 24px; bottom: 24px; z-index: 1000; font-family: inherit; }
+  .chat-fab {
+    width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--green-800); color: var(--lime); display: grid; place-items: center;
+    box-shadow: 0 12px 30px rgba(7, 43, 33, .35); position: relative; transition: transform .2s;
+  }
+  .chat-fab:hover { transform: scale(1.06); }
+  .chat-fab .ico-close { display: none; }
+  .chatbot.open .chat-fab .ico-open { display: none; }
+  .chatbot.open .chat-fab .ico-close { display: block; }
+  .chat-dot {
+    position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--lime); border: 2px solid var(--green-800); animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+  .chat-panel {
+    position: absolute; right: 0; bottom: 78px; width: 370px; max-width: calc(100vw - 32px);
+    height: 540px; max-height: calc(100vh - 120px); background: var(--white); border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(7, 43, 33, .25); display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0; transform: translateY(16px) scale(.97); pointer-events: none; transition: opacity .25s, transform .25s;
+    transform-origin: bottom right;
+  }
+  .chatbot.open .chat-panel { opacity: 1; transform: none; pointer-events: auto; }
+
+  .chat-head { background: var(--green-800); color: var(--white); padding: 18px 20px; display: flex; gap: 12px; align-items: center; }
+  .chat-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--lime); color: var(--green-900); display: grid; place-items: center; flex: none; }
+  .chat-head strong { display: block; font-size: 15px; }
+  .chat-head span { font-size: 12px; color: rgba(255,255,255,.7); display: inline-flex; align-items: center; gap: 6px; }
+  .chat-head i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); display: inline-block; }
+
+  .chat-body { flex: 1; overflow-y: auto; padding: 18px; background: var(--cream); display: flex; flex-direction: column; gap: 10px; }
+  .chat-body :global(.msg) { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; }
+  .chat-body :global(.msg.bot) { background: var(--white); color: var(--ink); border-bottom-left-radius: 4px; align-self: flex-start; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+  .chat-body :global(.msg.user) { background: var(--green-800); color: var(--white); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .chat-body :global(.msg a) { color: var(--green-700); font-weight: 700; text-decoration: underline; }
+  .chat-body :global(.typing) { display: flex; gap: 4px; padding: 14px; }
+  .chat-body :global(.typing span) { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+  .chat-body :global(.typing span:nth-child(2)) { animation-delay: .15s; }
+  .chat-body :global(.typing span:nth-child(3)) { animation-delay: .3s; }
+  @keyframes blink { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+
+  .chat-chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; background: var(--cream); border-top: 1px solid var(--cream-2); scrollbar-width: none; }
+  .chat-chips :global(button) {
+    flex: none; border: 1.5px solid var(--green-800); background: var(--white); color: var(--green-800);
+    border-radius: 999px; padding: 6px 12px; font: 600 12.5px inherit; font-family: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .chat-chips :global(button:hover) { background: var(--lime); border-color: var(--lime); }
+
+  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--cream-2); background: var(--white); }
+  .chat-form input { flex: 1; border: 1.5px solid var(--cream-2); border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 14px; outline: none; }
+  .chat-form input:focus { border-color: var(--green-800); }
+  .chat-form button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--lime); color: var(--green-900); display: grid; place-items: center; cursor: pointer; }
+
+  @media (max-width: 560px) {
+    .chatbot { right: 16px; bottom: 16px; }
+    .chat-panel { height: 70vh; }
+  }
+</style>
