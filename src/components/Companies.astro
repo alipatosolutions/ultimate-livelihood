@@ -1,5 +1,6 @@
 ---
 import { partnerCompanies, rewardCycles, formatCommission } from '../data/site';
+const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
 ---
 <section class="section bg-dark journey" id="partners">
   <div class="container">
@@ -7,6 +8,22 @@ import { partnerCompanies, rewardCycles, formatCommission } from '../data/site';
       <div><span class="eyebrow">The reward journey</span><h2>One cycle at a time.<br /><span class="accent">14 possibilities.</span></h2></div>
       <p class="lead">Ultimate Livelihood is the main company. Each cycle brings a new set of selected companies. Explore the sequence and see the commission for each one.</p>
     </div>
+  </div>
+  <div class="marquee-wrap" aria-label="14 partner companies">
+    {companyRows.map((companies, row) => (
+      <div class="marquee-row">
+        <div class:list={['marquee-track', { reverse: row === 1 }]}>
+          {[...companies, ...companies].map((company, index) => (
+            <div class="partner-pill" aria-hidden={index >= companies.length ? 'true' : undefined}>
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>{company.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="container">
     <div class="journey-shell" id="cycle-explorer">
       <div class="journey-sidebar">
         <div class="journey-label"><strong>Explore a cycle</strong><span>01 — 10</span></div>
@@ -71,6 +88,22 @@ import { partnerCompanies, rewardCycles, formatCommission } from '../data/site';
   }
 </script>
 <style>
+  .marquee-wrap { display: flex; flex-direction: column; gap: 16px; overflow: hidden; padding: 8px 0 12px; margin-bottom: 40px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-row { display: flex; overflow: hidden; }
+  .marquee-track { display: flex; gap: 16px; width: max-content; animation: marquee-scroll 30s linear infinite; }
+  .marquee-track.reverse { animation-direction: reverse; animation-duration: 34s; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  .partner-pill { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: #ffffff0f; border: 1px solid #ffffff24; color: var(--white); font-size: 17px; font-weight: 700; white-space: nowrap; transition: background .25s, color .25s; }
+  .partner-pill:hover { background: var(--lime); color: var(--green-900); }
+  .pill-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); flex: none; }
+  .partner-pill:hover .pill-dot { background: var(--green-900); }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+  @media (max-width: 560px) { .partner-pill { padding: 12px 20px; font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-wrap { mask-image: none; width: min(var(--container), 100% - 40px); margin-inline: auto; }
+    .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+    .partner-pill[aria-hidden='true'] { display: none; }
+  }
   .journey { background: var(--green-800); scroll-margin-top: 90px; }
   .journey [hidden] { display: none !important; }
   .journey :is(button, summary):focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
