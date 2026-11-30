@@ -109,7 +109,7 @@ export const unlockSequence = rewardCycles
 export const faqs = [
   {
     q: 'What is the Ultimate Livelihood 5 x 5 Plan?',
-    a: 'Under Ultimate Livelihood, the main company, each Complete Cycle requires both product selling and referring 5 good individuals. Each good referral earns P700. Completing both conditions qualifies you for the selected companies’ commission rewards for that cycle.',
+    a: 'Under Ultimate Livelihood, the main company, each Complete Cycle requires both product selling and referring 5 good individuals. Each good referral earns P700. Completing both conditions qualifies you for the pre-selected companies’ commission rewards for that cycle.',
   },
   {
     q: 'How much is the entry fee and what do I get?',
@@ -117,15 +117,19 @@ export const faqs = [
   },
   {
     q: 'What do I receive after a Complete Cycle?',
-    a: 'You receive commission through the companies assigned to that cycle. Cycle 1 rewards are $125.00 through LiveGood and ₱5,000.00 through ClickNamics. Those companies unlock when you receive their commission rewards. Later cycles have different companies and amounts.',
+    a: 'You receive commission through the pre-selected companies assigned to that cycle. Cycle 1 rewards are $125.00 through LiveGood and ₱5,000.00 through ClickNamics. Those companies unlock when you receive their commission rewards. Later cycles have different companies and amounts.',
   },
   {
-    q: 'Who are the 14 partner companies?',
-    a: 'Our 14 partner companies under Ultimate Livelihood are LiveGood, ClickNamics, Lean & Green, Dragon\'s Project, Elite Empire, G-Force Comm., NexGenix Elite, First Class Int\'l., Ascendra Int\'l., Victory Global, AI_Connect, UC Dropshipping, KayaKo, and Oxy-Golden.',
+    q: 'Do I become a member of the 14 pre-selected companies?',
+    a: 'Yes! Once you receive your commission for a company on the plan, you become a Member of that company as well — completely FREE, without paying even a single centavo for membership. Complete all 14 companies and you have 14 MLM companies earning for you simply by selling products and referring 5 individuals to Ultimate Livelihood. Please note that all your business accounts remain on-hold for a year, and you only receive your due commission during that period.',
+  },
+  {
+    q: 'Who are the 14 pre-selected partner companies?',
+    a: 'Our 14 pre-selected partner companies under Ultimate Livelihood are LiveGood, ClickNamics, Lean & Green, Dragon\'s Project, Elite Empire, G-Force Comm., NexGenix Elite, First Class Int\'l., Ascendra Int\'l., Victory Global, AI_Connect, UC Dropshipping, KayaKo, and Oxy-Golden.',
   },
   {
     q: 'What happens after I complete a cycle?',
-    a: 'Repeat both conditions for each new cycle: sell products and refer 5 good individuals again. The next selected companies unlock when their commission rewards are received. The sequence covers 14 companies across 10 cycles.',
+    a: 'Repeat both conditions for each new cycle: sell products and refer 5 good individuals again. The next pre-selected companies unlock when their commission rewards are received. The sequence covers 14 companies across 10 cycles.',
   },
   {
     q: 'In what order do the companies unlock?',

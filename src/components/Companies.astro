@@ -6,7 +6,7 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
   <div class="container">
     <div class="section-head">
       <div><span class="eyebrow">The reward journey</span><h2>One cycle at a time.<br /><span class="accent">14 possibilities.</span></h2></div>
-      <p class="lead">Ultimate Livelihood is the main company. Each cycle brings a new set of selected companies. Explore the sequence and see the commission for each one.</p>
+      <p class="lead">Ultimate Livelihood is the main company. Each cycle brings a new set of pre-selected companies. Explore the sequence and see the commission for each one.</p>
     </div>
   </div>
   <div class="marquee-wrap" aria-label="14 partner companies">
@@ -43,7 +43,7 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
           <section class="cycle-panel" id={`cycle-panel-${cycle.number}`} aria-labelledby={`cycle-title-${cycle.number}`}>
             <div class="panel-heading"><span class="eyebrow">{cycle.number === 1 ? 'Your first milestone' : cycle.number === 10 ? 'The final cycle' : 'Your next milestone'}</span><span class="panel-index">{String(cycle.number).padStart(2, '0')} / 10</span></div>
             <h3 id={`cycle-title-${cycle.number}`}>Cycle {cycle.number} rewards</h3>
-            <p class="panel-intro">Commission through {cycle.companies.length === 2 ? 'two selected companies' : 'one selected company'}.</p>
+            <p class="panel-intro">Commission through {cycle.companies.length === 2 ? 'two pre-selected companies' : 'one pre-selected company'}.</p>
             <ul class="reward-companies">
               {cycle.companies.map((company) => (
                 <li><span class="company-id">#{String(company.id).padStart(2, '0')}</span><div><h4>{company.name}</h4><span>{company.currency === 'USD' ? 'US dollars' : 'Philippine pesos'}</span></div><strong>{formatCommission(company)}</strong></li>
@@ -57,9 +57,29 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
       </div>
     </div>
     <details class="company-directory">
-      <summary><span>All 14 companies & commission amounts</span><span class="directory-toggle" aria-hidden="true">+</span></summary>
+      <summary><span>All 14 pre-selected companies & commission amounts</span><span class="directory-toggle" aria-hidden="true">+</span></summary>
       <ol>{partnerCompanies.map((company) => <li><span class="directory-id">{String(company.id).padStart(2, '0')}</span><span>{company.name}</span><strong>{formatCommission(company)}</strong></li>)}</ol>
     </details>
+    <aside class="membership-reminder" aria-label="Important reminder">
+      <div class="reminder-head">
+        <span class="eyebrow">Important Reminder</span>
+        <h3>Earn from all 14 MLM companies — <span class="accent">100% FREE membership</span></h3>
+      </div>
+      <div class="reminder-grid">
+        <div class="reminder-card">
+          <strong>Free Membership in Every Company</strong>
+          <p>Be reminded that for every pre-selected company on the plan, once you receive your commission, you become a <b>Member</b> as well. Complete all 14 companies and imagine having <b>14 MLM companies earning for you</b> — without paying even a single centavo for membership.</p>
+        </div>
+        <div class="reminder-card highlight">
+          <strong>It’s All FREE</strong>
+          <p>All you have to do is <b>sell products</b> and <b>refer 5 individuals</b> to Ultimate Livelihood.</p>
+        </div>
+        <div class="reminder-card">
+          <strong>1-Year Account Hold Policy</strong>
+          <p>All your business accounts will remain <b>on-hold for a year</b>, and you will only receive your due commission during that period.</p>
+        </div>
+      </div>
+    </aside>
     <p class="journey-repeat">Sell products. Refer 5 good individuals. Receive your reward. <strong>Repeat for the next cycle.</strong></p>
   </div>
 </section>
@@ -156,6 +176,22 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
   .company-directory strong { margin-left: auto; white-space: nowrap; color: var(--lime); }
   .journey-repeat { text-align: center; margin-top: 24px; color: #bac8bd; font-size: 12px; }
   .journey-repeat strong { color: white; }
+  .membership-reminder { margin-top: 28px; padding: 32px; border-radius: 24px; background: #ffffff07; border: 1px solid #ffffff24; }
+  .reminder-head { margin-bottom: 22px; }
+  .reminder-head h3 { font-size: clamp(22px, 2.6vw, 30px); }
+  .reminder-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+  .reminder-card { padding: 22px; border-radius: 16px; background: #ffffff08; border: 1px solid #ffffff1c; }
+  .reminder-card strong { display: block; font-size: 15px; color: var(--lime); margin-bottom: 8px; }
+  .reminder-card p { font-size: 14px; line-height: 1.6; color: #d9e4dd; }
+  .reminder-card p b { color: var(--white); }
+  .reminder-card.highlight { background: var(--lime); border-color: var(--lime); }
+  .reminder-card.highlight strong { color: var(--green-900); }
+  .reminder-card.highlight p { color: #1d3624; }
+  .reminder-card.highlight p b { color: var(--green-900); }
+  @media (max-width: 900px) {
+    .reminder-grid { grid-template-columns: 1fr; }
+    .membership-reminder { padding: 24px; }
+  }
   @media (max-width: 760px) {
     .journey-shell { grid-template-columns: 1fr; }
     .journey-sidebar { padding: 20px; border-right: 0; border-bottom: 1px solid #ffffff20; }
