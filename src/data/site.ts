@@ -68,29 +68,48 @@ export const products = [
 export interface PartnerCompany {
   id: number;
   name: string;
+  commission: number;
+  currency: 'USD' | 'PHP';
 }
 
 export const partnerCompanies: PartnerCompany[] = [
-  { id: 1, name: 'LiveGood' },
-  { id: 2, name: 'ClickNamics' },
-  { id: 3, name: 'Lean & Green' },
-  { id: 4, name: "Dragon's Project" },
-  { id: 5, name: 'Elite Empire' },
-  { id: 6, name: 'G-Force Comm.' },
-  { id: 7, name: 'NexGenix Elite' },
-  { id: 8, name: "First Class Int'l." },
-  { id: 9, name: "Ascendra Int'l." },
-  { id: 10, name: 'Victory Global' },
-  { id: 11, name: 'AI_Connect' },
-  { id: 12, name: 'UC Dropshipping' },
-  { id: 13, name: 'KayaKo' },
-  { id: 14, name: 'Oxy-Golden' },
+  { id: 1, name: 'LiveGood', commission: 125, currency: 'USD' },
+  { id: 2, name: 'ClickNamics', commission: 5000, currency: 'PHP' },
+  { id: 3, name: 'Lean & Green', commission: 4900, currency: 'PHP' },
+  { id: 4, name: "Dragon's Project", commission: 19600, currency: 'PHP' },
+  { id: 5, name: 'Elite Empire', commission: 23000, currency: 'PHP' },
+  { id: 6, name: 'G-Force Comm.', commission: 15450, currency: 'PHP' },
+  { id: 7, name: 'NexGenix Elite', commission: 27500, currency: 'PHP' },
+  { id: 8, name: "First Class Int'l.", commission: 25500, currency: 'PHP' },
+  { id: 9, name: "Ascendra Int'l.", commission: 17500, currency: 'PHP' },
+  { id: 10, name: 'Victory Global', commission: 27000, currency: 'PHP' },
+  { id: 11, name: 'AI_Connect', commission: 10000, currency: 'PHP' },
+  { id: 12, name: 'UC Dropshipping', commission: 12000, currency: 'PHP' },
+  { id: 13, name: 'KayaKo', commission: 15000, currency: 'PHP' },
+  { id: 14, name: 'Oxy-Golden', commission: 31500, currency: 'PHP' },
 ];
+
+export const formatCommission = (company: PartnerCompany) =>
+  `${company.currency === 'USD' ? '$' : '₱'}${company.commission.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+// Each group receives its commission after one completed selling + referral cycle.
+export const rewardCycles = [[1, 2], [14], [3, 4], [13], [5, 6], [12], [7, 8], [11], [10], [9]]
+  .map((ids, index) => ({
+    number: index + 1,
+    companies: ids.map((id) => partnerCompanies.find((company) => company.id === id)!),
+  }));
+
+export const unlockSequence = rewardCycles
+  .map((cycle) => cycle.companies.map((company) => `#${company.id}`).join(' + '))
+  .join(' → ');
 
 export const faqs = [
   {
     q: 'What is the Ultimate Livelihood 5 x 5 Plan?',
-    a: 'It is a matrix plan where you sell our household cleaning products and refer 5 good individuals. Each good referral earns you P700, and completing 5 referrals gives you a Complete Cycle.',
+    a: 'Under Ultimate Livelihood, the main company, each Complete Cycle requires both product selling and referring 5 good individuals. Each good referral earns P700. Completing both conditions qualifies you for the selected companies’ commission rewards for that cycle.',
   },
   {
     q: 'How much is the entry fee and what do I get?',
@@ -98,7 +117,7 @@ export const faqs = [
   },
   {
     q: 'What do I receive after a Complete Cycle?',
-    a: 'A Complete Cycle (5 good referrals) is rewarded with a FREE enrollment in a new partner company, plus $125 and P5,000.',
+    a: 'You receive commission through the companies assigned to that cycle. Cycle 1 rewards are $125.00 through LiveGood and ₱5,000.00 through ClickNamics. Those companies unlock when you receive their commission rewards. Later cycles have different companies and amounts.',
   },
   {
     q: 'Who are the 14 partner companies?',
@@ -106,7 +125,15 @@ export const faqs = [
   },
   {
     q: 'What happens after I complete a cycle?',
-    a: 'The process repeats in the next company: sell products and refer 5 individuals again. You can cycle through all 14 partner companies.',
+    a: 'Repeat both conditions for each new cycle: sell products and refer 5 good individuals again. The next selected companies unlock when their commission rewards are received. The sequence covers 14 companies across 10 cycles.',
+  },
+  {
+    q: 'In what order do the companies unlock?',
+    a: `The company numbers follow this order, with each group representing one cycle: ${unlockSequence}. Cycle 1 is LiveGood and ClickNamics; Cycle 2 is Oxy-Golden. The final two cycles are Victory Global, then Ascendra Int’l.`,
+  },
+  {
+    q: 'When is a company unlocked?',
+    a: 'A company is unlocked when you receive its commission reward after completing both product selling and 5 good referrals for the applicable cycle. Referrals alone do not complete the cycle.',
   },
   {
     q: 'What is the difference between S.R.P. and Distributor Price?',

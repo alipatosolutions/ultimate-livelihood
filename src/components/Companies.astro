@@ -1,165 +1,144 @@
 ---
-import { partnerCompanies } from '../data/site';
-
-const rowOne = partnerCompanies.slice(0, 7);
-const rowTwo = partnerCompanies.slice(7, 14);
+import { partnerCompanies, rewardCycles, formatCommission } from '../data/site';
 ---
-
-<section class="section bg-dark" id="partners">
+<section class="section bg-dark journey" id="partners">
   <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">Matrix Partners</span>
-        <h2><span class="accent">14 existing companies</span> ready to pay your commission</h2>
-      </div>
-      <p class="lead">
-        Under <strong style="color:#fff">Ultimate Livelihood</strong>, members who complete the
-        conditions set by management — Selling of Product and Referral of 5 good individuals — are
-        rewarded with commissions from our 14 partner companies.
-      </p>
+    <div class="section-head">
+      <div><span class="eyebrow">The reward journey</span><h2>One cycle at a time.<br /><span class="accent">14 possibilities.</span></h2></div>
+      <p class="lead">Ultimate Livelihood is the main company. Each cycle brings a new set of selected companies. Explore the sequence and see the commission for each one.</p>
     </div>
-  </div>
-
-  <div class="marquee-wrap reveal" aria-label="14 partner companies">
-    <div class="marquee-row">
-      <div class="marquee-track">
-        {[...rowOne, ...rowOne].map((co, i) => (
-          <div class="partner-pill" aria-hidden={i >= rowOne.length ? 'true' : undefined}>
-            <span class="pill-dot"></span>
-            <span class="pill-name">{co.name}</span>
-          </div>
+    <div class="journey-shell" id="cycle-explorer">
+      <div class="journey-sidebar">
+        <div class="journey-label"><strong>Explore a cycle</strong><span>01 — 10</span></div>
+        <div class="cycle-picker" role="group" aria-label="Choose a reward cycle">
+          {rewardCycles.map((cycle) => (
+            <button type="button" class="cycle-choice" aria-label={`Explore cycle ${cycle.number}`} aria-pressed={cycle.number === 1 ? 'true' : 'false'} aria-controls={`cycle-panel-${cycle.number}`} data-cycle={cycle.number}>
+              <span class="choice-number">{String(cycle.number).padStart(2, '0')}</span>
+              <span class="choice-label">Cycle {cycle.number}<small>{cycle.companies.map((company) => `#${company.id}`).join(' + ')}</small></span>
+              <span class="choice-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+        <p class="explorer-note">Explore the plan. This is not a member progress tracker.</p>
+      </div>
+      <div class="journey-content">
+        {rewardCycles.map((cycle) => (
+          <section class="cycle-panel" id={`cycle-panel-${cycle.number}`} aria-labelledby={`cycle-title-${cycle.number}`}>
+            <div class="panel-heading"><span class="eyebrow">{cycle.number === 1 ? 'Your first milestone' : cycle.number === 10 ? 'The final cycle' : 'Your next milestone'}</span><span class="panel-index">{String(cycle.number).padStart(2, '0')} / 10</span></div>
+            <h3 id={`cycle-title-${cycle.number}`}>Cycle {cycle.number} rewards</h3>
+            <p class="panel-intro">Commission through {cycle.companies.length === 2 ? 'two selected companies' : 'one selected company'}.</p>
+            <ul class="reward-companies">
+              {cycle.companies.map((company) => (
+                <li><span class="company-id">#{String(company.id).padStart(2, '0')}</span><div><h4>{company.name}</h4><span>{company.currency === 'USD' ? 'US dollars' : 'Philippine pesos'}</span></div><strong>{formatCommission(company)}</strong></li>
+              ))}
+            </ul>
+            <div class="cycle-conditions"><h4>What completes this cycle?</h4><div><span><b aria-hidden="true">01</b> Sell products</span><span><b aria-hidden="true">02</b> Refer 5 good individuals</span></div></div>
+            <p class="unlock-note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 018 0v4M12 14v3"/></svg> These companies unlock when their commission rewards are received.</p>
+          </section>
         ))}
+        <div class="cycle-navigation" hidden><button type="button" id="previous-cycle">← Previous</button><span id="cycle-position" role="status" aria-live="polite">Cycle 1 of 10</span><button type="button" id="next-cycle">Next cycle →</button></div>
       </div>
     </div>
-
-    <div class="marquee-row">
-      <div class="marquee-track reverse">
-        {[...rowTwo, ...rowTwo].map((co, i) => (
-          <div class="partner-pill" aria-hidden={i >= rowTwo.length ? 'true' : undefined}>
-            <span class="pill-dot"></span>
-            <span class="pill-name">{co.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="companies-note">
-      <div class="reveal"><strong>Sell + Refer</strong><span>Complete product selling and refer 5 good individuals.</span></div>
-      <div class="reveal"><strong>Get Paid</strong><span>Partner companies award your commission after each Complete Cycle.</span></div>
-      <div class="reveal"><strong>Repeat ×14</strong><span>Continue cycling across our 14 partner companies.</span></div>
-    </div>
+    <details class="company-directory">
+      <summary><span>All 14 companies & commission amounts</span><span class="directory-toggle" aria-hidden="true">+</span></summary>
+      <ol>{partnerCompanies.map((company) => <li><span class="directory-id">{String(company.id).padStart(2, '0')}</span><span>{company.name}</span><strong>{formatCommission(company)}</strong></li>)}</ol>
+    </details>
+    <p class="journey-repeat">Sell products. Refer 5 good individuals. Receive your reward. <strong>Repeat for the next cycle.</strong></p>
   </div>
 </section>
-
+<script>
+  const explorer = document.querySelector<HTMLElement>('#cycle-explorer');
+  if (explorer) {
+    const buttons = [...explorer.querySelectorAll<HTMLButtonElement>('.cycle-choice')];
+    const panels = [...explorer.querySelectorAll<HTMLElement>('.cycle-panel')];
+    const previous = explorer.querySelector<HTMLButtonElement>('#previous-cycle')!;
+    const next = explorer.querySelector<HTMLButtonElement>('#next-cycle')!;
+    const status = explorer.querySelector<HTMLElement>('#cycle-position')!;
+    let selected = 0;
+    const select = (index: number) => {
+      selected = Math.max(0, Math.min(index, panels.length - 1));
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
+      panels.forEach((panel, i) => panel.hidden = i !== selected);
+      previous.disabled = selected === 0;
+      next.disabled = selected === panels.length - 1;
+      status.textContent = `Cycle ${selected + 1} of ${panels.length}`;
+    };
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    previous.addEventListener('click', () => select(selected - 1));
+    next.addEventListener('click', () => select(selected + 1));
+    explorer.querySelector<HTMLElement>('.cycle-navigation')!.hidden = false;
+    select(0);
+  }
+</script>
 <style>
-  .marquee-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    overflow: hidden;
-    padding: 8px 0 12px;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  .journey { background: var(--green-800); scroll-margin-top: 90px; }
+  .journey [hidden] { display: none !important; }
+  .journey :is(button, summary):focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+  .journey-shell { display: grid; grid-template-columns: 260px minmax(0,1fr); border: 1px solid #ffffff24; border-radius: 24px; overflow: hidden; }
+  .journey-sidebar { padding: 26px; background: #ffffff04; border-right: 1px solid #ffffff1c; }
+  .journey-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 18px; }
+  .journey-label > span { color: #b0c0b7; }
+  .cycle-picker { display: grid; gap: 5px; }
+  .cycle-choice { display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; padding: 10px 12px; border-radius: 10px; color: #d9e4dd; cursor: pointer; font: inherit; }
+  .cycle-choice:hover { background: #ffffff0a; }
+  .cycle-choice[aria-pressed='true'] { background: var(--lime); color: var(--green-900); }
+  .choice-number { font-size: 13px; font-weight: 700; opacity: .7; }
+  .choice-label { font-size: 13px; font-weight: 700; }
+  .choice-label small { display: block; font-size: 11px; font-weight: 500; opacity: .7; }
+  .choice-arrow { margin-left: auto; }
+  .explorer-note { font-size: 11px; color: #adbbb4; margin-top: 20px; }
+  .journey-content { padding: 42px; display: flex; flex-direction: column; min-width: 0; }
+  .cycle-panel { flex: 1; }
+  .cycle-panel + .cycle-panel:not([hidden]) { margin-top: 32px; }
+  .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .panel-index { color: #bac8bd; font-size: 12px; white-space: nowrap; }
+  .cycle-panel h3 { font-size: clamp(26px, 3vw, 36px); margin-top: 20px; }
+  .panel-intro { color: #bac8bd; margin: 12px 0 28px; font-size: 14px; }
+  .reward-companies { display: grid; gap: 12px; }
+  .reward-companies li { display: flex; align-items: center; gap: 16px; padding: 24px; background: #ffffff07; border: 1px solid #ffffff20; border-radius: 14px; flex-wrap: wrap; }
+  .company-id { color: var(--lime); background: #c4ef8715; padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+  .reward-companies h4 { font-size: 17px; margin-bottom: 5px; }
+  .reward-companies li div > span { font-size: 11px; color: #bac8bd; }
+  .reward-companies strong { margin-left: auto; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.04em; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .cycle-conditions { margin-top: 36px; }
+  .cycle-conditions h4 { font-size: 13px; margin-bottom: 16px; }
+  .cycle-conditions > div { display: flex; flex-wrap: wrap; gap: 18px; }
+  .cycle-conditions span { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d9e4dd; }
+  .cycle-conditions b { font-size: 10px; border: 1px solid #ffffff35; border-radius: 50%; padding: 5px; }
+  .unlock-note { display: flex; align-items: flex-start; gap: 10px; color: #b9c7bf; font-size: 12px; margin-top: 24px; padding-top: 22px; border-top: 1px solid #ffffff20; }
+  .unlock-note svg { flex: none; }
+  .cycle-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 40px; }
+  .cycle-navigation button { background: transparent; color: white; border: 1px solid #ffffff35; border-radius: 9px; padding: 12px 16px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 44px; }
+  .cycle-navigation button:hover:not(:disabled) { background: #ffffff12; }
+  .cycle-navigation button:disabled { opacity: .35; cursor: default; }
+  .cycle-navigation > span { font-size: 11px; color: #bac8bd; }
+  .company-directory { margin-top: 20px; border: 1px solid #ffffff25; border-radius: 14px; padding: 0 26px; }
+  .company-directory summary { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; cursor: pointer; font-size: 14px; gap: 20px; list-style: none; }
+  .company-directory summary::-webkit-details-marker { display: none; }
+  .directory-toggle { font-size: 24px; color: var(--lime); }
+  .company-directory[open] .directory-toggle { transform: rotate(45deg); }
+  .company-directory ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; list-style: none; padding-bottom: 20px; }
+  .company-directory li { padding: 16px 0; border-top: 1px solid #ffffff18; display: flex; gap: 12px; align-items: center; font-size: 13px; }
+  .directory-id { color: #91a79a; font-size: 11px; }
+  .company-directory strong { margin-left: auto; white-space: nowrap; color: var(--lime); }
+  .journey-repeat { text-align: center; margin-top: 24px; color: #bac8bd; font-size: 12px; }
+  .journey-repeat strong { color: white; }
+  @media (max-width: 760px) {
+    .journey-shell { grid-template-columns: 1fr; }
+    .journey-sidebar { padding: 20px; border-right: 0; border-bottom: 1px solid #ffffff20; }
+    .cycle-picker { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+    .cycle-choice { justify-content: center; padding: 12px 4px; border-color: #ffffff25; }
+    .choice-label, .choice-arrow { display: none; }
+    .cycle-choice::after { content: ''; }
+    .journey-content { padding: 24px; }
+    .explorer-note { margin-top: 14px; }
+    .company-directory ol { grid-template-columns: 1fr; }
+    .cycle-navigation button { padding: 10px; }
   }
-
-  .marquee-row {
-    display: flex;
-    overflow: hidden;
-  }
-
-  .marquee-track {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-    animation: marquee-scroll 30s linear infinite;
-    will-change: transform;
-  }
-
-  .marquee-track.reverse {
-    animation-direction: reverse;
-    animation-duration: 34s;
-  }
-
-  .marquee-wrap:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  .partner-pill {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 26px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: var(--white);
-    transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
-    user-select: none;
-  }
-
-  .partner-pill:hover {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: var(--green-900);
-    transform: translateY(-2px);
-  }
-
-  .pill-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--lime);
-    flex: none;
-    transition: background 0.25s;
-  }
-
-  .partner-pill:hover .pill-dot {
-    background: var(--green-900);
-  }
-
-  .pill-name {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-
-  @keyframes marquee-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-50% - 8px));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-wrap {
-      mask-image: none;
-      -webkit-mask-image: none;
-      width: min(var(--container), 100% - 40px);
-      margin-inline: auto;
-    }
-    .marquee-track {
-      animation: none;
-      flex-wrap: wrap;
-      justify-content: center;
-      width: auto;
-    }
-    .partner-pill[aria-hidden='true'] {
-      display: none;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .partner-pill {
-      padding: 12px 20px;
-    }
-    .pill-name {
-      font-size: 15px;
-    }
+  @media (max-width: 420px) {
+    .journey-content { padding: 20px; }
+    .reward-companies li { padding: 18px; gap: 12px; }
+    .reward-companies strong { width: 100%; margin-left: 0; }
+    .panel-index { display: none; }
   }
 </style>

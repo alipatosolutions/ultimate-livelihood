@@ -1,6 +1,12 @@
 ---
-import { site } from '../data/site';
+import { site, partnerCompanies, rewardCycles, formatCommission } from '../data/site';
 const tel = site.phone.replace(/\s/g, '');
+const companyLabel = (company: (typeof partnerCompanies)[number]) =>
+  `#${company.id} ${company.name.replace(/&/g, '&amp;')} — ${formatCommission(company)}`;
+const companyAnswer = partnerCompanies.map(companyLabel).join('<br>');
+const cycleAnswer = rewardCycles.map((cycle) =>
+  `<b>Cycle ${cycle.number}:</b> ${cycle.companies.map(companyLabel).join(' + ')}`
+).join('<br>');
 ---
 
 <div class="chatbot" id="chatbot">
@@ -31,7 +37,7 @@ const tel = site.phone.replace(/\s/g, '');
   </div>
 </div>
 
-<script define:vars={{ phone: site.phone, tel, email: site.email, address: site.address }}>
+<script define:vars={{ phone: site.phone, tel, email: site.email, address: site.address, companyAnswer, cycleAnswer }}>
   const KB = [
     {
       keys: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'kumusta', 'musta'],
@@ -39,15 +45,15 @@ const tel = site.phone.replace(/\s/g, '');
     },
     {
       keys: ['plan', '5x5', '5 x 5', 'matrix', 'how it works', 'how does it work', 'paano'],
-      a: 'Our <b>5 x 5 Plan with Matrix</b> is simple:<br>1️⃣ Enroll for P5,000<br>2️⃣ Sell our products<br>3️⃣ Refer 5 good individuals (P700 each)<br>4️⃣ Complete the Cycle → get <b>$125 + P5,000</b> + FREE enrollment in a new company.<br>Then the process repeats!',
+      a: 'Under <b>Ultimate Livelihood</b>, the main company:<br>1️⃣ Enroll for P5,000<br>2️⃣ Sell our products<br>3️⃣ Refer 5 good individuals (P700 each)<br>4️⃣ Receive the selected companies’ commissions to unlock those companies.<br><b>Cycle 1:</b> LiveGood $125.00 + ClickNamics ₱5,000.00.<br>Repeat product selling and 5 good referrals for each new cycle. Later rewards follow the company unlock sequence.',
     },
     {
       keys: ['referral', 'refer', 'p700', '700', 'invite'],
-      a: 'You earn a <b>P700 reward fee</b> for every good referral. Refer 5 good individuals and you earn <b>P3,500</b> in referral fees plus the Complete Cycle bonus.',
+      a: 'You earn a <b>P700 reward fee</b> for every good referral. Refer 5 good individuals and you earn <b>P3,500</b> in referral fees. A Complete Cycle also requires product selling before you qualify for the selected companies’ commission rewards.',
     },
     {
-      keys: ['cycle', 'complete', 'bonus', '125', 'reward', 'commission', 'earn', 'income', 'kita'],
-      a: 'Every <b>Complete Cycle</b> (5 good referrals) is rewarded with:<br>✅ FREE enrollment in a new company<br>✅ <b>$125</b><br>✅ <b>P5,000</b><br>Commissions are paid by our 14 partner companies.',
+      keys: ['cycle', 'complete', 'bonus', '125', 'reward', 'commission', 'earn', 'income', 'kita', 'unlock', 'sequence', 'order'],
+      a: `Each <b>Complete Cycle</b> requires <b>product selling AND 5 good referrals</b>. Selected companies unlock when you receive their commission rewards.<br><br>${cycleAnswer}<br><br>Repeat both conditions for every new cycle.`,
     },
     {
       keys: ['entry', 'fee', 'join', 'enroll', 'register', 'sign up', 'membership', 'package', 'start', 'magkano', 'how much'],
@@ -63,7 +69,7 @@ const tel = site.phone.replace(/\s/g, '');
     },
     {
       keys: ['company', 'companies', '14', 'partner', 'livegood', 'clicknamics', 'lean', 'dragon', 'elite', 'g-force', 'nexgenix', 'first class', 'ascendra', 'victory', 'ai_connect', 'dropshipping', 'kayako', 'oxy-golden'],
-      a: 'Under <b>Ultimate Livelihood</b>, our <b>14 Partner Companies</b> are:<br>LiveGood · ClickNamics · Lean &amp; Green · Dragon\'s Project · Elite Empire · G-Force Comm. · NexGenix Elite · First Class Int\'l. · Ascendra Int\'l. · Victory Global · AI_Connect · UC Dropshipping · KayaKo · Oxy-Golden.',
+      a: `Under <b>Ultimate Livelihood</b>, the main company, the 14 companies and commission rewards are:<br>${companyAnswer}<br><br>Each cycle requires product selling and 5 good referrals. Selected companies unlock when commission is received. Choose <b>Unlock sequence</b> to see the cycle order.`,
     },
     {
       keys: ['contact', 'call', 'phone', 'number', 'email', 'reach', 'talk', 'agent', 'human', 'person'],
@@ -79,7 +85,7 @@ const tel = site.phone.replace(/\s/g, '');
     },
   ];
 
-  const CHIPS = ['How does the plan work?', '14 Partners', 'Entry fee', 'Products', 'Prices', 'Rewards', 'Contact us'];
+  const CHIPS = ['How does the plan work?', '14 Partners', 'Unlock sequence', 'Entry fee', 'Products', 'Prices', 'Rewards', 'Contact us'];
   const FALLBACK = `Sorry, I didn't quite get that. 🤔 You can pick a topic below, or talk to our team directly at <a href="tel:${tel}">${phone}</a>.`;
 
   const root = document.getElementById('chatbot');
