@@ -4,7 +4,7 @@ export const img = (id: string, w = 1200) =>
 export const site = {
   name: 'Ultimate Livelihood',
   tagline: 'Your partner in livelihood & financial freedom',
-  email: 'info@ultimatelivelihood.com',
+  email: 'victoranchoriz@gmail.com',
   phone: '0927 524 0522',
   address: 'B9 L21 Red Palm Street, La Joya Paseo de Sta Rosa, Sta. Rosa City, Laguna',
 };
