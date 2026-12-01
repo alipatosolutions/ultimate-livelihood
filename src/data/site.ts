@@ -15,7 +15,7 @@ export const nav = [
   { label: '5x5 Plan', href: '#plan' },
   { label: 'Products', href: '#products' },
   { label: 'Package', href: '#package' },
-  { label: 'Partners', href: '#partners' },
+  { label: '14-Company', href: '#companies' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Location', href: '#location' },
 ];
@@ -65,14 +65,14 @@ export const products = [
   },
 ];
 
-export interface PartnerCompany {
+export interface SelectedCompany {
   id: number;
   name: string;
   commission: number;
   currency: 'USD' | 'PHP';
 }
 
-export const partnerCompanies: PartnerCompany[] = [
+export const selectedCompanies: SelectedCompany[] = [
   { id: 1, name: 'LiveGood', commission: 125, currency: 'USD' },
   { id: 2, name: 'ClickNamics', commission: 5000, currency: 'PHP' },
   { id: 3, name: 'Lean & Green', commission: 4900, currency: 'PHP' },
@@ -89,7 +89,7 @@ export const partnerCompanies: PartnerCompany[] = [
   { id: 14, name: 'Oxy-Golden', commission: 31500, currency: 'PHP' },
 ];
 
-export const formatCommission = (company: PartnerCompany) =>
+export const formatCommission = (company: SelectedCompany) =>
   `${company.currency === 'USD' ? '$' : '₱'}${company.commission.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -99,7 +99,7 @@ export const formatCommission = (company: PartnerCompany) =>
 export const rewardCycles = [[1, 2], [14], [3, 4], [13], [5, 6], [12], [7, 8], [11], [10], [9]]
   .map((ids, index) => ({
     number: index + 1,
-    companies: ids.map((id) => partnerCompanies.find((company) => company.id === id)!),
+    companies: ids.map((id) => selectedCompanies.find((company) => company.id === id)!),
   }));
 
 export const unlockSequence = rewardCycles
@@ -124,8 +124,8 @@ export const faqs = [
     a: 'Yes! Once you receive your commission for a company on the plan, you become a Member of that company as well — completely FREE, without paying even a single centavo for membership. Complete all 14 companies and you have 14 MLM companies earning for you simply by selling products and referring 5 individuals to Ultimate Livelihood. Please note that all your business accounts remain on-hold for a year, and you only receive your due commission during that period.',
   },
   {
-    q: 'Who are the 14 pre-selected partner companies?',
-    a: 'Our 14 pre-selected partner companies under Ultimate Livelihood are LiveGood, ClickNamics, Lean & Green, Dragon\'s Project, Elite Empire, G-Force Comm., NexGenix Elite, First Class Int\'l., Ascendra Int\'l., Victory Global, AI_Connect, UC Dropshipping, KayaKo, and Oxy-Golden.',
+    q: 'Who are the 14 pre-selected companies?',
+    a: 'The 14 pre-selected companies under Ultimate Livelihood are LiveGood, ClickNamics, Lean & Green, Dragon\'s Project, Elite Empire, G-Force Comm., NexGenix Elite, First Class Int\'l., Ascendra Int\'l., Victory Global, AI_Connect, UC Dropshipping, KayaKo, and Oxy-Golden.',
   },
   {
     q: 'What happens after I complete a cycle?',

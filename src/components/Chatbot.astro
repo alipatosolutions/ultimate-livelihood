@@ -1,9 +1,9 @@
 ---
-import { site, partnerCompanies, rewardCycles, formatCommission } from '../data/site';
+import { site, selectedCompanies, rewardCycles, formatCommission } from '../data/site';
 const tel = site.phone.replace(/\s/g, '');
-const companyLabel = (company: (typeof partnerCompanies)[number]) =>
+const companyLabel = (company: (typeof selectedCompanies)[number]) =>
   `#${company.id} ${company.name.replace(/&/g, '&amp;')} — ${formatCommission(company)}`;
-const companyAnswer = partnerCompanies.map(companyLabel).join('<br>');
+const companyAnswer = selectedCompanies.map(companyLabel).join('<br>');
 const cycleAnswer = rewardCycles.map((cycle) =>
   `<b>Cycle ${cycle.number}:</b> ${cycle.companies.map(companyLabel).join(' + ')}`
 ).join('<br>');
@@ -76,7 +76,7 @@ const cycleAnswer = rewardCycles.map((cycle) =>
       a: 'Our household cleaning solutions include:<br>🧴 Dishwashing Liquid<br>🧺 Liquid Detergent<br>🫧 Detergent Powder<br>👕 Fabric Conditioner<br>🧼 Bleaching Soap<br>🌸 Fabric Scent<br>🚽 Toilet Bowl Cleaner<br>…and more to come!',
     },
     {
-      keys: ['company', 'companies', '14', 'partner', 'livegood', 'clicknamics', 'lean', 'dragon', 'elite', 'g-force', 'nexgenix', 'first class', 'ascendra', 'victory', 'ai_connect', 'dropshipping', 'kayako', 'oxy-golden'],
+      keys: ['company', 'companies', '14', '14-company', 'pre-selected', 'livegood', 'clicknamics', 'lean', 'dragon', 'elite', 'g-force', 'nexgenix', 'first class', 'ascendra', 'victory', 'ai_connect', 'dropshipping', 'kayako', 'oxy-golden'],
       a: `Under <b>Ultimate Livelihood</b>, the main company, the 14 pre-selected companies and commission rewards are:<br>${companyAnswer}<br><br>Each cycle requires product selling and 5 good referrals. Pre-selected companies unlock when commission is received, and you become a Member of each for FREE. Choose <b>Unlock sequence</b> to see the cycle order.`,
     },
     {
@@ -93,7 +93,7 @@ const cycleAnswer = rewardCycles.map((cycle) =>
     },
   ];
 
-  const CHIPS = ['How does the plan work?', '14 Partners', 'Unlock sequence', 'Entry fee', 'Products', 'Prices', 'Rewards', 'Contact us'];
+  const CHIPS = ['How does the plan work?', '14-Company', 'Unlock sequence', 'Entry fee', 'Products', 'Prices', 'Rewards', 'Contact us'];
   const FALLBACK = `Sorry, I didn't quite get that. 🤔 You can pick a topic below, or talk to our team directly at <a href="tel:${tel}">${phone}</a>.`;
 
   const root = document.getElementById('chatbot');

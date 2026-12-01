@@ -1,20 +1,20 @@
 ---
-import { partnerCompanies, rewardCycles, formatCommission } from '../data/site';
-const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
+import { selectedCompanies, rewardCycles, formatCommission } from '../data/site';
+const companyRows = [selectedCompanies.slice(0, 7), selectedCompanies.slice(7)];
 ---
-<section class="section bg-dark journey" id="partners">
+<section class="section bg-dark journey" id="companies">
   <div class="container">
     <div class="section-head">
       <div><span class="eyebrow">The reward journey</span><h2>One cycle at a time.<br /><span class="accent">14 possibilities.</span></h2></div>
       <p class="lead">Ultimate Livelihood is the main company. Each cycle brings a new set of pre-selected companies. Explore the sequence and see the commission for each one.</p>
     </div>
   </div>
-  <div class="marquee-wrap" aria-label="14 partner companies">
+  <div class="marquee-wrap" aria-label="14 pre-selected companies">
     {companyRows.map((companies, row) => (
       <div class="marquee-row">
         <div class:list={['marquee-track', { reverse: row === 1 }]}>
           {[...companies, ...companies].map((company, index) => (
-            <div class="partner-pill" aria-hidden={index >= companies.length ? 'true' : undefined}>
+            <div class="company-pill" aria-hidden={index >= companies.length ? 'true' : undefined}>
               <span class="pill-dot" aria-hidden="true"></span>
               <span>{company.name}</span>
             </div>
@@ -58,7 +58,7 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
     </div>
     <details class="company-directory">
       <summary><span>All 14 pre-selected companies & commission amounts</span><span class="directory-toggle" aria-hidden="true">+</span></summary>
-      <ol>{partnerCompanies.map((company) => <li><span class="directory-id">{String(company.id).padStart(2, '0')}</span><span>{company.name}</span><strong>{formatCommission(company)}</strong></li>)}</ol>
+      <ol>{selectedCompanies.map((company) => <li><span class="directory-id">{String(company.id).padStart(2, '0')}</span><span>{company.name}</span><strong>{formatCommission(company)}</strong></li>)}</ol>
     </details>
     <aside class="membership-reminder" aria-label="Important reminder">
       <div class="reminder-head">
@@ -113,16 +113,16 @@ const companyRows = [partnerCompanies.slice(0, 7), partnerCompanies.slice(7)];
   .marquee-track { display: flex; gap: 16px; width: max-content; animation: marquee-scroll 30s linear infinite; }
   .marquee-track.reverse { animation-direction: reverse; animation-duration: 34s; }
   .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-  .partner-pill { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: #ffffff0f; border: 1px solid #ffffff24; color: var(--white); font-size: 17px; font-weight: 700; white-space: nowrap; transition: background .25s, color .25s; }
-  .partner-pill:hover { background: var(--lime); color: var(--green-900); }
+  .company-pill { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; background: #ffffff0f; border: 1px solid #ffffff24; color: var(--white); font-size: 17px; font-weight: 700; white-space: nowrap; transition: background .25s, color .25s; }
+  .company-pill:hover { background: var(--lime); color: var(--green-900); }
   .pill-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); flex: none; }
-  .partner-pill:hover .pill-dot { background: var(--green-900); }
+  .company-pill:hover .pill-dot { background: var(--green-900); }
   @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
-  @media (max-width: 560px) { .partner-pill { padding: 12px 20px; font-size: 15px; } }
+  @media (max-width: 560px) { .company-pill { padding: 12px 20px; font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) {
     .marquee-wrap { mask-image: none; width: min(var(--container), 100% - 40px); margin-inline: auto; }
     .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
-    .partner-pill[aria-hidden='true'] { display: none; }
+    .company-pill[aria-hidden='true'] { display: none; }
   }
   .journey { background: var(--green-800); scroll-margin-top: 90px; }
   .journey [hidden] { display: none !important; }
