@@ -2,9 +2,9 @@
 import { img, faqs } from '../data/site';
 
 const testimonials = [
-  { name: 'Maria Santos', role: 'Member, Quezon City', photo: '1494790108377-be9c29b29330', text: 'The products practically sell themselves — every household needs dishwashing liquid and detergent. I recovered my entry fee in just a few weeks.' },
-  { name: 'Juan Dela Cruz', role: 'Member, Cebu', photo: '1472099645785-5658abf4ff4e', text: 'The 5 x 5 Plan is simple to explain. I completed my first cycle and got my free enrollment in the next company.' },
-  { name: 'Ana Reyes', role: 'Member, Davao', photo: '1438761681033-6461ffad8d80', text: 'As a mom, I love that I can earn from home. The P700 per referral adds up quickly when you share with friends and family.' },
+  { name: 'Maria Santos', role: 'Member, Quezon City', photo: '/images/testimonials/maria-santos.jpg', text: 'The products practically sell themselves — every household needs dishwashing liquid and detergent. I recovered my entry fee in just a few weeks.' },
+  { name: 'Juan Dela Cruz', role: 'Member, Cebu', photo: '/images/testimonials/juan-dela-cruz.jpg', text: 'The 5 x 5 Plan is simple to explain. I completed my first cycle and got my free enrollment in the next company.' },
+  { name: 'Ana Reyes', role: 'Member, Davao', photo: '/images/testimonials/ana-reyes.jpg', text: 'As a mom, I love that I can earn from home. The P700 per referral adds up quickly when you share with friends and family.' },
 ];
 ---
 
@@ -20,7 +20,7 @@ const testimonials = [
           <div class="stars">★★★★★</div>
           <p>“{t.text}”</p>
           <div class="founder">
-            <img src={img(t.photo, 120)} alt={t.name} loading="lazy" />
+            <img src={t.photo} alt={t.name} loading="lazy" />
             <div><strong>{t.name}</strong><span>{t.role}</span></div>
           </div>
         </div>
